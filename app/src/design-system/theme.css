@@ -96,6 +96,8 @@ html {
 }
 
 body {
+  /* At the largest text sizes a long word can be wider than the screen; let it wrap instead of clipping. */
+  overflow-wrap: anywhere;
   margin: 0;
   min-height: 100dvh;
   background: var(--color-bg);
