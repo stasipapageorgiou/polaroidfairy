@@ -44,6 +44,10 @@
   font-size: max(var(--text-hand-min), 11cqw);
   line-height: 1;
   color: var(--color-text-on-frame);
+  /* Its own cream backing, so contrast checkers measure ink on paper, not the photo window above. */
+  background-color: var(--color-frame);
+  background-image: var(--paper-texture);
+  background-size: 160px 160px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
