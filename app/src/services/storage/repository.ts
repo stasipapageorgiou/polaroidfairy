@@ -1,5 +1,5 @@
 /** Reading and writing Polaroids on the phone. Plain TypeScript, no React. */
-import { db as defaultDb, type FairyDB, type PolaroidRecord } from './db';
+import { db as defaultDb, type FairyDB, type ImageRecord, type PolaroidRecord, type StoredBytes } from './db';
 import {
   familiesFromSwatches,
   imagePath,
@@ -10,6 +10,19 @@ import {
   type MetadataSource,
   type Polaroid,
 } from './model';
+
+async function toBytes(blob: Blob): Promise<StoredBytes> {
+  return { bytes: await blob.arrayBuffer(), type: blob.type || 'image/jpeg' };
+}
+
+function toBlob(stored: StoredBytes): Blob {
+  return new Blob([stored.bytes], { type: stored.type });
+}
+
+async function imageRecord(id: string, images: { image: Blob; thumb: Blob }): Promise<ImageRecord> {
+  const [image, thumb] = await Promise.all([toBytes(images.image), toBytes(images.thumb)]);
+  return { id, image, thumb };
+}
 
 export function toRecord(p: Polaroid): PolaroidRecord {
   return { ...p, colorFamilies: [...p.colorFamilies] };
@@ -63,16 +76,19 @@ export class PolaroidRepository {
 
   /** Saves the record and both images together, so neither exists without the other. */
   async add(p: Polaroid, images: { image: Blob; thumb: Blob }): Promise<void> {
+    // Read the bytes before the transaction: IndexedDB transactions close while awaiting other work.
+    const stored = await imageRecord(p.id, images);
     await this.db.transaction('rw', this.db.polaroids, this.db.images, async () => {
       await this.db.polaroids.put(toRecord(p));
-      await this.db.images.put({ id: p.id, ...images });
+      await this.db.images.put(stored);
     });
   }
 
   async addMany(items: { polaroid: Polaroid; image: Blob; thumb: Blob }[]): Promise<void> {
+    const stored = await Promise.all(items.map((i) => imageRecord(i.polaroid.id, i)));
     await this.db.transaction('rw', this.db.polaroids, this.db.images, async () => {
       await this.db.polaroids.bulkPut(items.map((i) => toRecord(i.polaroid)));
-      await this.db.images.bulkPut(items.map((i) => ({ id: i.polaroid.id, image: i.image, thumb: i.thumb })));
+      await this.db.images.bulkPut(stored);
     });
   }
 
@@ -115,11 +131,13 @@ export class PolaroidRepository {
   }
 
   async getThumb(id: string): Promise<Blob | undefined> {
-    return (await this.db.images.get(id))?.thumb;
+    const r = await this.db.images.get(id);
+    return r && toBlob(r.thumb);
   }
 
   async getImage(id: string): Promise<Blob | undefined> {
-    return (await this.db.images.get(id))?.image;
+    const r = await this.db.images.get(id);
+    return r && toBlob(r.image);
   }
 
   /** Removes the record and its images. */

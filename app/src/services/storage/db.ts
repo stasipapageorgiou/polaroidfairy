@@ -5,10 +5,16 @@ import type { ColorFamily, Polaroid } from './model';
 /** How a Polaroid is stored: IndexedDB has no Set, so colorFamilies is an array (multi-entry index). */
 export type PolaroidRecord = Omit<Polaroid, 'colorFamilies'> & { colorFamilies: ColorFamily[] };
 
+/** An image's bytes and type. Stored as bytes, not a Blob: WebKit can refuse Blobs in IndexedDB (private browsing). */
+export interface StoredBytes {
+  bytes: ArrayBuffer;
+  type: string;
+}
+
 export interface ImageRecord {
   id: string;
-  image: Blob;
-  thumb: Blob;
+  image: StoredBytes;
+  thumb: StoredBytes;
 }
 
 export interface SettingRecord {
