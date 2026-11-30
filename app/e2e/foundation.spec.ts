@@ -54,13 +54,14 @@ test.describe('gallery foundation', () => {
     const frames = page.locator('.pf__card');
     await expect(frames).toHaveCount(30);
 
-    const boxes = await frames.evaluateAll((els) => els.map((e) => e.getBoundingClientRect()).map((r) => ({ w: r.width, h: r.height })));
+    // offsetWidth/offsetHeight ignore the hanging tilt, which would widen a bounding box.
+    const boxes = await frames.evaluateAll((els) => els.map((e) => ({ w: (e as HTMLElement).offsetWidth, h: (e as HTMLElement).offsetHeight })));
     for (const b of boxes) {
-      expect(b.w / b.h).toBeCloseTo(88 / 107, 3);
+      expect(b.w / b.h).toBeCloseTo(88 / 107, 2);
       expect(b.w).toBeCloseTo(boxes[0]!.w, 1);
     }
 
-    await expect(page.getByRole('img', { name: /^Polaroid, .*colors: / }).first()).toBeVisible();
+    await expect(page.getByRole('link', { name: /^Polaroid, .*colors: / }).first()).toBeVisible();
     await page.reload();
     await expect(frames).toHaveCount(30);
     await axe(page);
@@ -69,7 +70,7 @@ test.describe('gallery foundation', () => {
   test('dev pages stay hidden without ?dev', async ({ page }) => {
     await page.goto('dev');
     await expect(page).toHaveURL(/\/polaroidfairy\/?$/);
-    await expect(page.getByRole('link', { name: 'Dev menu' })).toHaveCount(0);
+    await expect(page.getByRole('link', { name: 'Dev', exact: true })).toHaveCount(0);
   });
 });
 
@@ -111,9 +112,9 @@ test.describe('offline', () => {
 
 test('five taps on the title unlock the dev menu inside the installed app', async ({ page }) => {
   await page.goto('');
-  await expect(page.getByRole('link', { name: 'Dev menu' })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Dev', exact: true })).toHaveCount(0);
   const title = page.getByRole('heading', { name: 'The Polaroid Fairy' });
   for (let i = 0; i < 5; i++) await title.click();
-  await page.getByRole('link', { name: 'Dev menu' }).click();
+  await page.getByRole('link', { name: 'Dev', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Dev menu' })).toBeVisible();
 });

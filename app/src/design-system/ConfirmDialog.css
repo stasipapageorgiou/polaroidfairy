@@ -1,0 +1,53 @@
+.confirm {
+  width: min(100% - 2 * var(--screen-margin), 22rem);
+  padding: var(--space-3);
+  border: 0;
+  border-radius: var(--radius-card);
+  background: var(--color-bg-raised);
+  color: var(--color-text-primary);
+  box-shadow: var(--frame-shadow);
+}
+
+.confirm::backdrop {
+  background: var(--color-scrim);
+}
+
+.confirm[open] {
+  animation: confirm-in var(--duration-screen) var(--ease-spring);
+}
+
+@keyframes confirm-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+.confirm__title {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-md);
+  font-weight: 600;
+  line-height: var(--line-body);
+}
+
+.confirm__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  justify-content: flex-end;
+}
+
+.confirm__actions .btn {
+  flex: 1 1 8rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confirm[open] {
+    animation-name: confirm-fade;
+  }
+  @keyframes confirm-fade {
+    from {
+      opacity: 0;
+    }
+  }
+}

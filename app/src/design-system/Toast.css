@@ -1,0 +1,57 @@
+.toast {
+  position: fixed;
+  z-index: 50;
+  left: var(--screen-margin);
+  right: var(--screen-margin);
+  bottom: calc(env(safe-area-inset-bottom) + var(--camera-button) + var(--space-4));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  max-width: 28rem;
+  margin: 0 auto;
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-2);
+  border-radius: var(--radius-card);
+  background: var(--color-bg-raised);
+  color: var(--color-text-primary);
+  box-shadow: var(--frame-shadow);
+  animation: toast-in var(--duration-screen) var(--ease-spring) both;
+}
+
+.toast__message {
+  flex: 1;
+}
+
+.toast__action {
+  min-height: var(--touch-target);
+  min-width: var(--touch-target);
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-accent);
+  font: inherit;
+  font-weight: 700;
+}
+
+.toast__action:active {
+  transform: scale(0.95);
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation-name: toast-fade;
+  }
+  @keyframes toast-fade {
+    from {
+      opacity: 0;
+    }
+  }
+}

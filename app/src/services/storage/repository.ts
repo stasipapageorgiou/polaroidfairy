@@ -26,6 +26,12 @@ async function imageRecord(id: string, images: { image: Blob; thumb: Blob }): Pr
   return { id, image, thumb };
 }
 
+/** Everything needed to put a deleted Polaroid back: its record and raw image bytes. */
+export interface PolaroidSnapshot {
+  record: PolaroidRecord;
+  images?: ImageRecord;
+}
+
 export function toRecord(p: Polaroid): PolaroidRecord {
   return { ...p, colorFamilies: [...p.colorFamilies] };
 }
@@ -140,6 +146,24 @@ export class PolaroidRepository {
   async getImage(id: string): Promise<Blob | undefined> {
     const r = await this.db.images.get(id);
     return r && toBlob(r.image);
+  }
+
+  /** A copy of a Polaroid's record and images, for Undo. */
+  async snapshot(id: string): Promise<PolaroidSnapshot | undefined> {
+    return this.db.transaction('r', this.db.polaroids, this.db.images, async () => {
+      const record = await this.db.polaroids.get(id);
+      if (!record) return undefined;
+      const images = await this.db.images.get(id);
+      return images ? { record, images } : { record };
+    });
+  }
+
+  /** Puts a snapshot back exactly as it was. */
+  async restore(snapshot: PolaroidSnapshot): Promise<void> {
+    await this.db.transaction('rw', this.db.polaroids, this.db.images, async () => {
+      await this.db.polaroids.put(snapshot.record);
+      if (snapshot.images) await this.db.images.put(snapshot.images);
+    });
   }
 
   /** Removes the record and its images. */

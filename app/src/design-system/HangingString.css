@@ -1,0 +1,65 @@
+.hs {
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: 0;
+  pointer-events: none;
+}
+
+.hs__line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -0.75px;
+  width: 1.5px;
+  background: var(--color-string);
+}
+
+.hs__light {
+  position: absolute;
+  top: var(--hs-top);
+  left: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-round);
+  background: var(--color-accent);
+  box-shadow: 0 0 6px 2px var(--color-light-glow);
+  animation: hs-twinkle var(--hs-twinkle) ease-in-out var(--hs-delay) infinite alternate;
+}
+
+@keyframes hs-twinkle {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hs__light {
+    animation: none;
+  }
+}
+
+:root[data-motion='reduce'] .hs__light {
+  animation: none;
+}
+
+.clothespin {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 10px;
+  height: 24px;
+  margin-left: -5px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--color-clothespin) 0 45%, var(--color-clothespin-edge) 45% 55%, var(--color-clothespin) 55%);
+  box-shadow: 0 1px 2px var(--color-scrim);
+  z-index: 2;
+}
+
+.clothespin--empty {
+  position: relative;
+  top: 0;
+  display: block;
+}
