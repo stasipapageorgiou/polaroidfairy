@@ -1,0 +1,130 @@
+/*
+ * The Polaroid Fairy design tokens. Every color, size, and motion value lives here.
+ * Components use these custom properties only; no hard-coded colors or sizes.
+ * The app is always dark, including in Light Mode (SPEC.md › Visual design system).
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* ── Color ─────────────────────────────────────────────── */
+  --color-bg: #151826;
+  --color-bg-raised: #1e2234;
+  --color-frame: #f4f1ea;
+  --color-text-primary: #f5f2eb;
+  --color-text-secondary: #a9aec2;
+  --color-text-on-frame: #2b2b2b;
+  /* SPEC-GAP: the spec has no token for text on gold buttons; navy gives 10:1. */
+  --color-text-on-accent: #151826;
+  --color-accent: #f3c969;
+  --color-string: rgb(217 212 199 / 0.7);
+  --color-error: #ff8a80;
+  --color-success: #9be3b0;
+  /* SPEC-GAP: the spec has no focus-ring color; the accent is used so focus is visible on navy. */
+  --color-focus: var(--color-accent);
+
+  /* ── Type ──────────────────────────────────────────────── */
+  --font-ui: -apple-system, system-ui, sans-serif;
+  --font-hand: 'Caveat', 'Bradley Hand', cursive;
+  /* Sizes are rem, so they follow the iPhone text size setting (see html rule below). */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.625rem;
+  --text-2xl: 2.125rem;
+  /* The handwritten font is never smaller than 15 px (SPEC.md › Type). */
+  --text-hand-min: 15px;
+  --text-hand: max(var(--text-hand-min), 1.25rem);
+  --line-tight: 1.2;
+  --line-body: 1.45;
+
+  /* ── Spacing: 8 pt grid ────────────────────────────────── */
+  --space-0-5: 4px;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+  --space-8: 64px;
+  --screen-margin: 24px;
+  --touch-target: 44px;
+
+  /* ── Shape ─────────────────────────────────────────────── */
+  --radius-card: 16px;
+  --radius-control: 12px;
+  --radius-round: 999px;
+  --radius-frame: 3px;
+
+  /* ── Polaroid frame (88 × 107 mm) ──────────────────────── */
+  --frame-ratio: 88 / 107;
+  --frame-image-share: 89.8%;
+  --frame-side-share: 5.1%;
+  --frame-top-share: 6.8%;
+  --frame-bottom-share: 25%;
+  --frame-shadow: 0 6px 16px rgb(0 0 0 / 0.35);
+
+  /* ── Motion ────────────────────────────────────────────── */
+  /* A damped spring (response 0.45 s, damping 0.75), sampled for CSS. */
+  --ease-spring: linear(0, 0.044, 0.148, 0.281, 0.421, 0.555, 0.673, 0.773, 0.853, 0.914, 0.959, 0.99, 1.01, 1.022, 1.027, 1.028, 1.027, 1.024, 1.02, 1.016, 1.012, 1.009, 1.006, 1.004, 1);
+  --duration-spring: 550ms;
+  --duration-screen: 300ms;
+  --duration-tap: 100ms;
+  --twinkle-min: 1.5s;
+  --twinkle-max: 3s;
+  --tilt-max: 4deg;
+  --sway-max: 2deg;
+}
+
+/* Follow the iPhone text size setting: Safari maps this font to Dynamic Type, and rem follows it. */
+@supports (font: -apple-system-body) {
+  html {
+    font: -apple-system-body;
+  }
+}
+
+html {
+  font-family: var(--font-ui);
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+  line-height: var(--line-body);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--color-bg);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-spring: 1ms;
+    --sway-max: 0deg;
+  }
+}
