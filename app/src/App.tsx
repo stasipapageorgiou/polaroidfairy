@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
 import { ComponentsPage } from './features/dev/ComponentsPage';
 import { DevMenu } from './features/dev/DevMenu';
@@ -12,8 +13,12 @@ function Placeholder({ title }: { title: string }) {
   );
 }
 
+/** Checks dev mode when the page opens, since it can be turned on after launch. */
+function DevOnly({ children }: { children: ReactNode }) {
+  return isDevMode() ? children : <Navigate to="/" replace />;
+}
+
 export function App() {
-  const dev = isDevMode();
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
       <Routes>
@@ -22,8 +27,8 @@ export function App() {
         <Route path="/p/:id" element={<Placeholder title="Details" />} />
         <Route path="/add" element={<Placeholder title="Add a Polaroid" />} />
         <Route path="/done/:id" element={<Placeholder title="Hung up!" />} />
-        {dev ? <Route path="/dev" element={<DevMenu />} /> : null}
-        {dev ? <Route path="/components" element={<ComponentsPage />} /> : null}
+        <Route path="/dev" element={<DevOnly><DevMenu /></DevOnly>} />
+        <Route path="/components" element={<DevOnly><ComponentsPage /></DevOnly>} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

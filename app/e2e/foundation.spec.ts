@@ -108,3 +108,12 @@ test.describe('offline', () => {
     await context.setOffline(false);
   });
 });
+
+test('five taps on the title unlock the dev menu inside the installed app', async ({ page }) => {
+  await page.goto('');
+  await expect(page.getByRole('link', { name: 'Dev menu' })).toHaveCount(0);
+  const title = page.getByRole('heading', { name: 'The Polaroid Fairy' });
+  for (let i = 0; i < 5; i++) await title.click();
+  await page.getByRole('link', { name: 'Dev menu' }).click();
+  await expect(page.getByRole('heading', { name: 'Dev menu' })).toBeVisible();
+});

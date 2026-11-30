@@ -125,7 +125,7 @@ The hanging gallery, sorting, Details, filters, camera, parsing, the Worker, and
 
 ## Result (Nov 29, 2026)
 
-Built on the `milestone-1` branch, one commit per piece. 74 unit tests and 15 end-to-end checks pass locally (iPhone 13 emulation in WebKit and Chromium).
+Built on the `milestone-1` branch, one commit per piece. 74 unit tests and 17 end-to-end checks pass locally (iPhone 13 emulation in WebKit and Chromium).
 
 **Changes from the plan**
 - The PolaroidFrame ratio and border checks moved from unit tests to the end-to-end tests, since jsdom has no layout. All 30 sample frames measure exactly 88:107, with the image area at 89.8% of the width.
@@ -135,12 +135,12 @@ Built on the `milestone-1` branch, one commit per piece. 74 unit tests and 15 en
 **SPEC-GAP notes in the code**
 - `theme.css`: `--color-focus` (no focus-ring color in the spec; uses the accent) and `--color-text-on-accent` (navy on gold buttons).
 - `PolaroidFrame.tsx`: scans are shown as is, and captions print only on drawn frames (decision 1).
-- `devMode.ts`: dev pages open with `?dev` (decision 2).
+- `devMode.ts`: dev pages open with `?dev` (decision 2), or five taps on the Home title inside the installed app.
 
 **Still to check on a real iPhone** (after merging to `main` deploys it)
 - [ ] Add to Home Screen: own icon, opens full screen, navy splash and status bar.
-- [ ] Visit with `?dev`, load the samples, close the app, and reopen it: all 30 are still there.
+- [ ] In the installed app, tap the title five times, open the Dev menu, load the samples, close the app, and reopen it: all 30 are still there.
 - [ ] Airplane mode: the installed app still opens.
 - [ ] Largest text size in Settings: the components page stays readable.
 
-Note: the installed home-screen app keeps its own storage, separate from Safari. To use the dev menu there, open the app's page in Safari with `?dev` first, then add it to the Home Screen.
+Note: the installed home-screen app keeps its own storage, separate from Safari, and has no address bar for `?dev`. That's why five quick taps on the Home title also unlock dev mode. Sample data loaded in Safari won't show in the installed app, and the reverse is also true.

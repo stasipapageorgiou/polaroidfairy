@@ -4,7 +4,7 @@ A home-screen web app for scanning, labeling, and browsing Polaroids. It hangs t
 
 - **Spec:** [SPEC.md](SPEC.md) is the source of truth. Milestone plans are in [docs/plans](docs/plans).
 - **Live app:** https://stasipapageorgiou.github.io/polaroidfairy/ (deploys on every push to `main`)
-- **Dev tools:** open any page with `?dev` to unlock the dev menu (sample data) and the components page. `?dev=off` hides them again.
+- **Dev tools:** open any page with `?dev` to unlock the dev menu (sample data) and the components page. `?dev=off` hides them again. In the installed app, tap the title five times instead.
 
 ## Run it locally
 
