@@ -14,8 +14,9 @@
   right: 0;
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: var(--space-2);
+  gap: 0 var(--space-2);
   min-height: calc(env(safe-area-inset-top) + var(--top-bar));
   padding: env(safe-area-inset-top) var(--screen-margin) 0;
   /* Strings pass behind a soft fade so the bar stays readable. */
@@ -28,9 +29,11 @@
 }
 
 .home__title {
-  flex: 1 1 auto;
-  min-width: 0;
+  flex: 1 0 auto;
+  max-width: 100%;
   margin: 0;
+  /* Keep words whole; at the largest sizes the Sort button wraps below instead. */
+  overflow-wrap: normal;
   font-size: var(--text-lg);
   font-weight: 700;
   line-height: var(--line-tight);
@@ -40,6 +43,8 @@
 
 .home__bar-actions {
   flex: 0 0 auto;
+  margin-left: auto;
+  padding-bottom: var(--space-0-5);
   display: flex;
   align-items: center;
   gap: var(--space-1);

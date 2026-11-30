@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { CameraButton } from '../../design-system/CameraButton';
 import { Clothespin } from '../../design-system/HangingString';
@@ -25,6 +25,18 @@ export function Home() {
   const [dev, setDev] = useState(isDevMode);
   const taps = useRef({ count: 0, last: 0 });
   const empty = polaroids?.length === 0;
+  const homeRef = useRef<HTMLElement>(null);
+  const barRef = useRef<HTMLElement>(null);
+
+  // The bar floats over the strings; the gallery starts below its real height, which grows with text size.
+  useLayoutEffect(() => {
+    const bar = barRef.current;
+    const home = homeRef.current;
+    if (!bar || !home || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(() => home.style.setProperty('--bar-h', `${bar.offsetHeight}px`));
+    ro.observe(bar);
+    return () => ro.disconnect();
+  }, []);
 
   // Five quick taps on the title unlock the dev menu (milestones 1–6 only).
   function onTitleTap() {
@@ -38,8 +50,8 @@ export function Home() {
   }
 
   return (
-    <main className="home">
-      <header className="home__bar">
+    <main className="home" ref={homeRef}>
+      <header className="home__bar" ref={barRef}>
         <h1 className="home__title" onClick={onTitleTap}>
           The Polaroid Fairy
         </h1>

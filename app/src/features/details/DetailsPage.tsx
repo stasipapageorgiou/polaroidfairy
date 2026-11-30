@@ -23,20 +23,29 @@ export function DetailsPage() {
   const thumb = useImageUrl(id, 'thumb');
   const full = useImageUrl(id, 'image');
   const [confirming, setConfirming] = useState(false);
-  const photoRef = useRef<HTMLDivElement>(null);
-  const { prev, next } = neighbors(orderedIds, id);
   const index = orderedIds.indexOf(id);
+
+  // The photo being shown, updated the moment a swipe or key moves on. The screen can lag the
+  // address by a frame during a view transition, so neighbors are always worked out from this.
+  const current = useRef(id);
+  current.current = id;
 
   // Opened from Home: go back in history (keeps Home's place). Opened from a link: go to Home.
   const cameFromApp = location.key !== 'default';
 
   const handlers = useMemo(() => {
     const goBack = () => (cameFromApp ? navigate(-1) : navigate('/', { viewTransition: true }));
-    const show = (to?: string) => to && navigate(`/p/${to}`, { replace: true, viewTransition: true });
-    return { onSwipeLeft: () => show(next), onSwipeRight: () => show(prev), onEdgeBack: goBack, goBack };
-  }, [navigate, cameFromApp, next, prev]);
+    const show = (which: 'prev' | 'next') => {
+      const to = neighbors(orderedIds, current.current)[which];
+      if (!to) return;
+      current.current = to;
+      navigate(`/p/${to}`, { replace: true, viewTransition: true });
+    };
+    return { onSwipeLeft: () => show('next'), onSwipeRight: () => show('prev'), onEdgeBack: goBack, goBack };
+  }, [navigate, cameFromApp, orderedIds]);
+  const { prev, next } = neighbors(orderedIds, id);
 
-  useSwipe(photoRef, handlers);
+  const swipe = useSwipe(handlers);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -80,7 +89,7 @@ export function DetailsPage() {
         ) : null}
       </header>
 
-      <div className="details__photo" ref={photoRef} style={{ viewTransitionName: 'polaroid' }}>
+      <div className="details__photo" {...swipe} style={{ ...swipe.style, viewTransitionName: 'polaroid' }}>
         <PolaroidFrame src={full ?? thumb} label={polaroidLabel(polaroid)} />
       </div>
       <p className="visually-hidden" aria-live="polite">

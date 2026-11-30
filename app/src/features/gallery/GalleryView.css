@@ -10,7 +10,8 @@
   --drop-max: 22px;
   --string-gap: var(--space-3);
   /* The top bar floats over the strings, which drop from the very top edge. */
-  --gallery-top: calc(env(safe-area-inset-top) + var(--top-bar) + var(--space-1));
+  /* --bar-h is the top bar's measured height (it grows at large text sizes). */
+  --gallery-top: calc(var(--bar-h, calc(env(safe-area-inset-top) + var(--top-bar))) + var(--space-1));
 }
 
 .gallery__scroller {
