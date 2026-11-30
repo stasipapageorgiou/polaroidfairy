@@ -15,7 +15,9 @@ async function toBytes(blob: Blob): Promise<StoredBytes> {
   return { bytes: await blob.arrayBuffer(), type: blob.type || 'image/jpeg' };
 }
 
-function toBlob(stored: StoredBytes): Blob {
+/** Also reads images saved as Blobs by early milestone 1 builds. */
+function toBlob(stored: StoredBytes | Blob): Blob {
+  if (stored instanceof Blob) return stored;
   return new Blob([stored.bytes], { type: stored.type });
 }
 

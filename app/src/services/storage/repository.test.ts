@@ -64,6 +64,13 @@ describe('PolaroidRepository', () => {
     expect(await (await repo.getImage(p.id))!.text()).toBe('full');
   });
 
+  it('still reads images saved as Blobs by early builds', async () => {
+    const p = sample();
+    await repo.add(p, blobs());
+    await db.images.put({ id: p.id, ...blobs() } as never);
+    expect(await (await repo.getThumb(p.id))!.text()).toBe('thumb');
+  });
+
   it('finds photos by color family through the multi-entry index', async () => {
     const blue = sample();
     const green = sample({ dominantColors: [{ hex: '#22aa44', share: 1, family: 'green' }] });
