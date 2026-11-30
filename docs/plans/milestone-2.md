@@ -71,3 +71,20 @@ app/e2e/gallery.spec.ts           Flows in iPhone emulation
 3. **Tapping a color swatch in Details:** this filters Home in milestone 3. For now the swatches show their names and shares but don't respond to taps.
 4. **Largest text sizes:** the spec asks for one string per screen. When two strings would make frames narrower than about 6 rem, the gallery switches to one string per screen and that string scrolls vertically.
 5. **"Can't be undone" plus an Undo toast:** the spec asks for both, so both are used as written.
+
+## Result (Nov 29, 2026)
+
+Built on the `milestone-2` branch. 112 unit tests and 41 end-to-end checks pass locally (iPhone 13 emulation in WebKit and Chromium). The offline check runs in Chromium only.
+
+**Changes from the plan**
+- Details listens for swipes through React event props instead of an effect, so a swipe works from the first frame.
+- Details works out the next and previous photo from the one it just moved to. The address changes a frame before the screen during a view transition, so two quick key presses used to skip back one.
+- The Sort button shows a sort icon and the current choice ("Newest"). VoiceOver reads "Sort by Newest".
+- The top bar wraps onto two rows at large text sizes instead of breaking words. The gallery measures the bar and starts below it.
+- The gallery remembers where it was scrolled for the session, so coming back from Details keeps her place.
+
+**Still to check on a real iPhone**
+- [ ] Scrolling has momentum, snaps to strings, and photos sway a little, then settle.
+- [ ] Tapping a photo grows it into Details (Safari 18+), and the back swipe from the left edge works.
+- [ ] Reduce Motion on: no twinkle or sway.
+- [ ] Largest text size: one string per screen, with nothing cut off.
