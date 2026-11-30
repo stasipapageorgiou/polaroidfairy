@@ -1,6 +1,6 @@
 /** Draws a sample Polaroid on a canvas: cream border, a simple scene, and handwriting on the bottom border. */
 import { IMAGE_SIZE, JPEG_QUALITY, THUMB_SIZE } from '../storage/model';
-import { seededRandom } from './random';
+import { seededRandom } from '../random';
 import type { SampleSpec } from './sampleSpecs';
 
 const W = IMAGE_SIZE.width;

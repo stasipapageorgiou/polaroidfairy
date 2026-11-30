@@ -4,7 +4,7 @@
  * milestone 3 replaces them with real color extraction.
  */
 import type { ColorFamily, ColorSwatch } from '../storage/model';
-import { seededRandom, seededUuid } from './random';
+import { seededRandom, seededUuid } from '../random';
 
 export const SAMPLE_COUNT = 30;
 export const SAMPLE_SEED = 20261129;

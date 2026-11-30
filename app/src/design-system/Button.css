@@ -1,0 +1,43 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: var(--touch-target);
+  min-width: var(--touch-target);
+  padding: var(--space-1) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-control);
+  font: inherit;
+  font-weight: 600;
+  line-height: var(--line-tight);
+  text-align: center;
+  transition: transform var(--duration-tap) ease-out, opacity var(--duration-tap) ease-out;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+}
+
+.btn--primary {
+  background: var(--color-accent);
+  color: var(--color-text-on-accent);
+}
+
+.btn--secondary {
+  background: var(--color-bg-raised);
+  color: var(--color-text-primary);
+}
+
+.btn--primary.btn--destructive {
+  background: var(--color-error);
+  color: var(--color-text-on-accent);
+}
+
+.btn--secondary.btn--destructive {
+  color: var(--color-error);
+}
