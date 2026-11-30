@@ -1,0 +1,69 @@
+/* One frame for every Polaroid: 88 × 107 mm, exact border shares, 3 pt corners (SPEC.md › Polaroid frame). */
+
+.pf {
+  /* The outer box is a size container so the caption can scale with the frame. */
+  container-type: inline-size;
+  width: var(--pf-width, 100%);
+}
+
+.pf__card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--frame-ratio);
+  /* Padding percentages are shares of the width, which is exactly how the spec gives the borders. */
+  padding: var(--frame-top-share) var(--frame-side-share) var(--frame-bottom-share);
+  border-radius: var(--radius-frame);
+  box-shadow: var(--frame-shadow);
+  background-color: var(--color-frame);
+  /* A very faint paper texture: monochrome noise at low opacity. */
+  background-image: var(--paper-texture);
+  background-size: 160px 160px;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.pf__window {
+  width: 100%;
+  height: 100%;
+  background: var(--color-bg-raised);
+}
+
+.pf__caption {
+  position: absolute;
+  left: var(--frame-side-share);
+  right: var(--frame-side-share);
+  bottom: 0;
+  height: 25cqw;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-hand);
+  font-size: max(var(--text-hand-min), 11cqw);
+  line-height: 1;
+  color: var(--color-text-on-frame);
+  /* Its own cream backing, so contrast checkers measure ink on paper, not the photo window above. */
+  background-color: var(--color-frame);
+  background-image: var(--paper-texture);
+  background-size: 160px 160px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pf__scan {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* The scan is already 88:107, so this never crops in practice and never letterboxes. */
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity var(--duration-screen) ease-out;
+}
+
+.pf[data-state='scan'] .pf__scan {
+  opacity: 1;
+}
