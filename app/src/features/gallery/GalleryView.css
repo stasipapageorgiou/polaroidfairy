@@ -1,0 +1,86 @@
+/*
+ * Every frame is the same size: the smaller of a third of the free height (room left for
+ * clothespins and hanging drop) or half the screen width, so two strings fit per screen.
+ */
+.gallery {
+  container: gallery / size;
+  flex: 1;
+  min-height: 0;
+  --pin: 14px;
+  --drop-max: 22px;
+  --string-gap: var(--space-3);
+  /* The top bar floats over the strings, which drop from the very top edge. */
+  --gallery-top: calc(env(safe-area-inset-top) + var(--top-bar) + var(--space-1));
+}
+
+.gallery__scroller {
+  --frame-w: min(
+    calc((100cqh - var(--gallery-top) - 3 * (var(--pin) + var(--drop-max) + var(--space-1))) / 3 * 88 / 107),
+    calc((100cqw - 2 * var(--screen-margin) - var(--string-gap)) / 2)
+  );
+  --sway: 0deg;
+  display: flex;
+  gap: var(--string-gap);
+  height: 100%;
+  padding-inline: var(--screen-margin);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--screen-margin);
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.gallery__scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.gallery__string {
+  position: relative;
+  flex: 0 0 auto;
+  width: var(--frame-w);
+  padding-top: var(--gallery-top);
+  scroll-snap-align: start;
+  content-visibility: auto;
+  contain-intrinsic-size: auto var(--frame-w) auto 100cqh;
+}
+
+.gallery__slot {
+  position: relative;
+  padding-top: calc(var(--pin) + var(--drop) * var(--drop-max));
+  padding-bottom: calc((1 - var(--drop)) * var(--drop-max) + var(--space-1));
+}
+
+.gallery__photo {
+  --press: 1;
+  position: relative;
+  display: block;
+  width: var(--frame-w);
+  border-radius: var(--radius-frame);
+  transform-origin: 50% 0;
+  transform: rotate(calc(var(--tilt) + var(--sway))) scale(var(--press));
+  transition: transform var(--duration-spring) var(--ease-spring);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* A quick lift on tap. */
+.gallery__photo:active {
+  --press: 1.04;
+  transition-duration: var(--duration-tap);
+}
+
+.gallery__photo:focus-visible {
+  outline-offset: 4px;
+}
+
+/* Largest text sizes: one string per screen, scrolled vertically (SPEC-GAP, see milestone-2 plan). */
+@container gallery (width < 15rem) {
+  .gallery__scroller {
+    --frame-w: calc(100cqw - 2 * var(--screen-margin));
+  }
+  .gallery__string {
+    height: 100%;
+    overflow-y: auto;
+    content-visibility: visible;
+  }
+}

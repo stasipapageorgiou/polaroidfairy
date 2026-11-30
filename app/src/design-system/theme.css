@@ -145,3 +145,21 @@ body {
   --duration-spring: 1ms;
   --sway-max: 0deg;
 }
+
+/* Screen changes: the tapped Polaroid grows into Details (View Transitions API, Safari 18+). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--duration-screen);
+}
+
+::view-transition-group(polaroid) {
+  animation-duration: var(--duration-screen);
+  animation-timing-function: var(--ease-spring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Cross-fade only. */
+  ::view-transition-group(polaroid) {
+    animation: none;
+  }
+}

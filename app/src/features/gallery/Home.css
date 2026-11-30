@@ -1,56 +1,93 @@
 .home {
-  min-height: 100dvh;
-  padding: calc(env(safe-area-inset-top) + var(--space-1)) var(--screen-margin) calc(env(safe-area-inset-bottom) + var(--space-4));
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  overflow: hidden;
 }
 
 .home__bar {
+  position: absolute;
+  z-index: 10;
+  top: 0;
+  left: 0;
+  right: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
-  min-height: var(--space-6);
-  margin-bottom: var(--space-3);
+  min-height: calc(env(safe-area-inset-top) + var(--top-bar));
+  padding: env(safe-area-inset-top) var(--screen-margin) 0;
+  /* Strings pass behind a soft fade so the bar stays readable. */
+  background: linear-gradient(var(--color-bg) 70%, transparent);
+  pointer-events: none;
+}
+
+.home__bar > * {
+  pointer-events: auto;
 }
 
 .home__title {
+  flex: 1 1 auto;
+  min-width: 0;
   margin: 0;
   font-size: var(--text-lg);
   font-weight: 700;
   line-height: var(--line-tight);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.home__bar-actions {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
 }
 
 .home__dev {
   display: inline-flex;
   align-items: center;
   min-height: var(--touch-target);
-  padding: 0 var(--space-1);
+  min-width: var(--touch-target);
+  justify-content: center;
   color: var(--color-accent);
   font-size: var(--text-sm);
 }
 
-.home__grid {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(9rem, 40vw), 1fr));
-  gap: var(--space-3) var(--space-2);
-}
-
-.home__item {
-  min-width: 0;
+.home__camera {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: center;
+  padding: var(--space-2) 0 calc(env(safe-area-inset-bottom) + var(--space-2));
 }
 
 .home__empty {
+  flex: 1;
   display: grid;
+  align-content: start;
   justify-items: center;
   gap: var(--space-3);
-  padding-top: var(--space-8);
   color: var(--color-text-secondary);
   text-align: center;
+  padding: 0 var(--screen-margin);
+}
+
+.home__empty-string {
+  position: relative;
+  width: 1.5px;
+  height: 34dvh;
+  background: var(--color-string);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.home__empty-string .clothespin {
+  margin-bottom: -20px;
 }
 
 .home__empty p {
-  margin: 0;
+  margin: var(--space-2) 0 0;
   font-size: var(--text-md);
 }

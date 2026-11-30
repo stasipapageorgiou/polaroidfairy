@@ -1,31 +1,30 @@
 import { useRef, useState } from 'react';
 import { Link } from 'react-router';
-import { PolaroidFrame } from '../../design-system/PolaroidFrame';
-import { usePolaroids } from '../../hooks/usePolaroids';
-import { useThumbUrl } from '../../hooks/useThumbUrl';
-import { sortDate } from '../../services/storage/dates';
-import { polaroidLabel } from '../../services/storage/label';
-import type { Polaroid } from '../../services/storage/model';
+import { CameraButton } from '../../design-system/CameraButton';
+import { Clothespin } from '../../design-system/HangingString';
+import { SortMenu } from '../../design-system/SortMenu';
 import { enableDevMode, isDevMode } from '../dev/devMode';
+import { GalleryView } from './GalleryView';
+import { useGallery } from './GalleryState';
 import './Home.css';
 
-function Thumb({ polaroid }: { polaroid: Polaroid }) {
-  const src = useThumbUrl(polaroid.id);
+function EmptyState() {
   return (
-    <li className="home__item">
-      <PolaroidFrame src={src} label={polaroidLabel(polaroid)} />
-    </li>
+    <div className="home__empty">
+      <div className="home__empty-string" aria-hidden="true">
+        <Clothespin empty />
+      </div>
+      <p>Your Polaroids will hang here</p>
+    </div>
   );
 }
 
-/**
- * Milestone 1 placeholder: a plain grid so the sample data can be checked on the phone.
- * The hanging gallery replaces it in milestone 2.
- */
+/** Home: the hanging gallery, the Sort menu, and the camera button. */
 export function Home() {
-  const list = usePolaroids();
+  const { polaroids, sort, setSort } = useGallery();
   const [dev, setDev] = useState(isDevMode);
   const taps = useRef({ count: 0, last: 0 });
+  const empty = polaroids?.length === 0;
 
   // Five quick taps on the title unlock the dev menu (milestones 1–6 only).
   function onTitleTap() {
@@ -37,9 +36,6 @@ export function Home() {
       setDev(true);
     }
   }
-  const sorted = list
-    ?.slice()
-    .sort((a, b) => sortDate(b) - sortDate(a) || b.addedAt.getTime() - a.addedAt.getTime());
 
   return (
     <main className="home">
@@ -47,27 +43,23 @@ export function Home() {
         <h1 className="home__title" onClick={onTitleTap}>
           The Polaroid Fairy
         </h1>
-        {dev ? (
-          <Link className="home__dev" to="/dev">
-            Dev menu
-          </Link>
-        ) : null}
+        <div className="home__bar-actions">
+          {dev ? (
+            <Link className="home__dev" to="/dev">
+              Dev
+            </Link>
+          ) : null}
+          {/* SPEC-GAP: the Filter button arrives with filters (milestone 3), Settings with sync (milestone 6). */}
+          {polaroids && polaroids.length > 0 ? <SortMenu value={sort} onChange={setSort} /> : null}
+        </div>
       </header>
 
-      {sorted && sorted.length === 0 ? (
-        <div className="home__empty">
-          <PolaroidFrame width="min(60vw, 14rem)" />
-          <p>Your Polaroids will hang here</p>
-        </div>
-      ) : null}
+      {empty ? <EmptyState /> : null}
+      {polaroids && polaroids.length > 0 ? <GalleryView polaroids={polaroids} /> : null}
 
-      {sorted && sorted.length > 0 ? (
-        <ul className="home__grid" aria-label="Your Polaroids">
-          {sorted.map((p) => (
-            <Thumb key={p.id} polaroid={p} />
-          ))}
-        </ul>
-      ) : null}
+      <div className="home__camera">
+        <CameraButton pulse={empty} />
+      </div>
     </main>
   );
 }

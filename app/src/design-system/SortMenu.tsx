@@ -11,12 +11,11 @@ export function SortMenu({ value, onChange }: { value: SortOption; onChange: (v:
   return (
     <>
       <button type="button" className="sort-button" popoverTarget={id} aria-haspopup="menu">
-        <span className="visually-hidden">Sort by </span>
-        <span aria-hidden="true">Sort: </span>
-        {current.label}
-        <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
-          <path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+          <path d="M4.5 2.5v11M2 11l2.5 2.5L7 11M11.5 13.5v-11M9 5l2.5-2.5L14 5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
+        <span className="visually-hidden">Sort by </span>
+        {current.label}
       </button>
       <div ref={menu} id={id} popover="auto" className="sort-menu" role="menu" aria-label="Sort Polaroids">
         {SORT_OPTIONS.map((o) => (
