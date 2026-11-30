@@ -122,3 +122,25 @@ These will also be marked `// SPEC-GAP:` in the code and listed at the end of th
 ## Not in this milestone
 
 The hanging gallery, sorting, Details, filters, camera, parsing, the Worker, and sign-in all come later. Home is a plain placeholder list for now.
+
+## Result (Nov 29, 2026)
+
+Built on the `milestone-1` branch, one commit per piece. 74 unit tests and 15 end-to-end checks pass locally (iPhone 13 emulation in WebKit and Chromium).
+
+**Changes from the plan**
+- The PolaroidFrame ratio and border checks moved from unit tests to the end-to-end tests, since jsdom has no layout. All 30 sample frames measure exactly 88:107, with the image area at 89.8% of the width.
+- Images are stored in IndexedDB as bytes plus type, not as Blobs. Safari's engine refused Blobs in the test browser, which also happens in private browsing.
+- The offline check runs only in Chromium, because Playwright's WebKit doesn't run service workers.
+
+**SPEC-GAP notes in the code**
+- `theme.css`: `--color-focus` (no focus-ring color in the spec; uses the accent) and `--color-text-on-accent` (navy on gold buttons).
+- `PolaroidFrame.tsx`: scans are shown as is, and captions print only on drawn frames (decision 1).
+- `devMode.ts`: dev pages open with `?dev` (decision 2).
+
+**Still to check on a real iPhone** (after merging to `main` deploys it)
+- [ ] Add to Home Screen: own icon, opens full screen, navy splash and status bar.
+- [ ] Visit with `?dev`, load the samples, close the app, and reopen it: all 30 are still there.
+- [ ] Airplane mode: the installed app still opens.
+- [ ] Largest text size in Settings: the components page stays readable.
+
+Note: the installed home-screen app keeps its own storage, separate from Safari. To use the dev menu there, open the app's page in Safari with `?dev` first, then add it to the Home Screen.
