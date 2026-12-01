@@ -21,7 +21,7 @@
     "noEmit": true,
     "types": [
       "vite/client",
-      "vite-plugin-pwa/react",
+      "vite-plugin-pwa/vanillajs",
       "vite-plugin-pwa/info"
     ],
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo"
