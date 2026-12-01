@@ -12,6 +12,8 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
+      // Registered in main.tsx, which reloads the page as soon as a new version is ready.
+      injectRegister: false,
       // Icons, apple-touch-icon, and splash screens come from pwa-assets.config.ts.
       pwaAssets: { config: true, overrideManifestIcons: true, injectThemeColor: false },
       manifest: {
@@ -34,6 +36,9 @@ export default defineConfig({
         navigateFallback: `${BASE}index.html`,
         navigateFallbackDenylist: [/\/[^/?]+\.[^/]+$/],
         cleanupOutdatedCaches: true,
+        // A new version takes over open pages right away; main.tsx then reloads onto it.
+        clientsClaim: true,
+        skipWaiting: true,
       },
       devOptions: { enabled: false },
     }),
